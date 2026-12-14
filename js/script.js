@@ -114,7 +114,16 @@ try {
   if (!guests) return;
   const syncGuests = () => {
     const attendance = rsvpForm.querySelector(`input[name="${eventName}"]:checked`);
-    if (attendance?.value === 'no') guests.value = '0';
+    if (eventName === 'banquet') {
+      const choice = attendance?.value;
+      const fixed = choice === 'no' ? '0' : choice === 'maybe' ? 'unknown' : null;
+      for (const option of guests.options) {
+        option.disabled = option.value === '' ||
+          (fixed !== null ? option.value !== fixed : choice === 'yes' && option.value === '0');
+      }
+      if (fixed !== null) guests.value = fixed;
+      else if (choice === 'yes' && guests.value === '0') guests.value = '';
+    } else if (attendance?.value === 'no') guests.value = '0';
     else if (attendance?.value === 'yes' && guests.value === '0') guests.value = '';
   };
   rsvpForm.querySelectorAll(`input[name="${eventName}"]`).forEach((radio) => {
@@ -148,7 +157,7 @@ rsvpForm?.addEventListener('submit', async (event) => {
 
   // 對齊你 Google 表單裡的選項文字
   const ceremonyLabels = { yes: '會', no: '不會' };
-  const banquetLabels = { yes: '一定到！', no: '不克參加，獻上我的祝福～～' };
+  const banquetLabels = { yes: '一定到！', no: '不克參加，獻上我的祝福～～', maybe: '還不確定，想晚一點回覆' };
   const guestLabels = {
     0: '我的祝福會到', 1: '1 位', 2: '2 位', 3: '3 位',
     4: '4 位', 5: '5 位以上（我會聯絡你！）'
@@ -168,7 +177,7 @@ rsvpForm?.addEventListener('submit', async (event) => {
     'entry.1865481609': ceremonyLabels[formData.get('ceremony')] || '',
     'entry.1321594175': banquetLabels[formData.get('banquet')] || '',
     'entry.1355534598': guestLabels[formData.get('ceremonyGuests')] || '',
-    'entry.789501486': guestLabels[formData.get('banquetGuests')] || '',
+    'entry.789501486': formData.get('banquetGuests') === 'unknown' ? '還不確定' : (guestLabels[formData.get('banquetGuests')] || ''),
     'entry.1361480921': formData.get('diet') || '',
     'entry.1352188447': invitationLabels[formData.get('paperInvitation')] || '',
     'entry.1105773361': formData.get('paperInvitation') === 'yes' ? (formData.get('invitationAddress') || '') : '',
