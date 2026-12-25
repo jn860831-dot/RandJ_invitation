@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261225-paper-invitation-clear">
-  <script src="js/script.js?v=20261225-paper-invitation-clear" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261106-receipt">
+  <script src="js/script.js?v=20261214-rsvp-pending" defer></script>
 </head>
 <body>
   <header class="site-header" aria-label="主要導覽">
@@ -120,7 +120,7 @@
         <fieldset><legend>請問你會來參加午宴嗎？ <em>*</em></legend><label class="choice"><input type="radio" name="banquet" value="yes" required><span>一定到！</span></label><label class="choice"><input type="radio" name="banquet" value="no"><span>不克參加，獻上我的祝福～～</span></label><label class="choice"><input type="radio" name="banquet" value="maybe"><span>還不確定，想晚一點回覆</span></label><p class="field-help">還沒確定也可以先填，之後我們再跟你確認～</p></fieldset>
         <label><span class="field-label">午宴出席人數 <em>*</em></span><select name="banquetGuests" required><option value="" selected disabled>請選擇</option><option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位</option><option value="4">4 位</option><option value="5">5 位以上（我會聯絡你！）</option><option value="unknown">還不確定</option><option value="0">我的祝福會到～～</option></select></label>
         <label><span class="field-label">飲食習慣 <em>*</em></span><select name="diet" required><option value="" selected disabled>請選擇</option><option>葷食</option><option>素食</option></select></label>
-        <fieldset><legend>想要收到紙本喜帖嗎？</legend><p class="field-help">已經有喜帖的可忽略此題</p><label class="choice"><input type="radio" name="paperInvitation" value="yes"><span>我要我要！請寄給我</span></label><label class="choice"><input type="radio" name="paperInvitation" value="digital"><span>電子的就好，謝謝～</span></label><button id="clear-paper-invitation" class="clear-paper-invitation" type="button">取消選擇</button></fieldset>
+        <fieldset><legend>想要收到紙本喜帖嗎？ <em>*</em></legend><label class="choice"><input type="radio" name="paperInvitation" value="yes" required><span>我要我要！請寄給我</span></label><label class="choice"><input type="radio" name="paperInvitation" value="digital"><span>電子的就好，謝謝～</span></label></fieldset>
         <label id="invitation-address-field" hidden>喜帖寄送地址（選擇紙本喜帖者填寫）<input id="invitation-address" name="invitationAddress" type="text" autocomplete="street-address" placeholder="請填寫完整收件地址"></label>
         <label>想說的話<span id="message-help" class="field-help">如果有寶寶同行，或需要嬰兒餐椅，可以在這裡備註喔～</span><textarea name="message" aria-describedby="message-help" rows="4" placeholder="爸爸媽媽我還要吃好多好多零食"></textarea></label>
         <button type="submit">送出出席回覆 <span aria-hidden="true">↗</span></button><p id="form-status" class="form-note" aria-live="polite">標示 <em>*</em> 為必填欄位</p>
