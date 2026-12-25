@@ -123,3 +123,7 @@ footer { padding: 34px 20px; color: var(--milk); background: var(--cocoa); text-
 .receipt-line-button { display: flex; justify-content: center; align-items: center; min-height: 52px; max-width: 300px; margin: auto; border-radius: 999px; background: #087e36; color: white; text-decoration: none; font-weight: 600; }
 .receipt-line a:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 4px; }
 .receipt-line .receipt-line-hint { margin-bottom: 0; font-size: .8rem; }
+
+/* Secondary action for the optional paper invitation question. */
+.rsvp-form button.clear-paper-invitation { justify-self: start; width: auto; min-height: 44px; padding: 6px 12px; color: var(--caramel); border: 1px solid var(--line); border-radius: 8px; background: transparent; font-size: .82rem; letter-spacing: .04em; }
+.rsvp-form button.clear-paper-invitation:hover { color: var(--caramel); border-color: var(--ginger); background: rgba(201,111,50,.06); transform: none; }
