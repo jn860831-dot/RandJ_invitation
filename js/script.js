@@ -66,6 +66,19 @@ document.querySelectorAll('input[name="paperInvitation"]').forEach((radio) => {
   });
 });
 
+// Clear only the optional paper-invitation group and its associated address.
+document.getElementById('clear-paper-invitation')?.addEventListener('click', () => {
+  document.querySelectorAll('input[name="paperInvitation"]').forEach((radio) => {
+    radio.checked = false;
+  });
+  if (invitationAddressField) invitationAddressField.hidden = true;
+  if (invitationAddress) {
+    invitationAddress.required = false;
+    invitationAddress.value = '';
+  }
+  saveDraft();
+});
+
 // Only acknowledge a confirmed backend save. Configure after Apps Script deployment.
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyMxDPW3fi1mUsa9Gev1yR9u42V5_pPX3uAiLmuq6Kbirwx9cgnQRrayOucH2F6R90h/exec'; // https://script.google.com/macros/s/DEPLOYMENT_ID/exec
 const pendingKey = 'randj-rsvp-pending-v2';
@@ -183,7 +196,10 @@ rsvpForm?.addEventListener('submit', async (event) => {
     'entry.1105773361': formData.get('paperInvitation') === 'yes' ? (formData.get('invitationAddress') || '') : '',
     'entry.65394930': formData.get('message') || ''
   });
-  if (!formData.get('paperInvitation')) response.delete('entry.1352188447');
+  if (!formData.get('paperInvitation')) {
+    response.delete('entry.1352188447');
+    response.delete('entry.1105773361');
+  }
 
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_ENDPOINT)) {
     formStatus.textContent = '測試版尚未連接回覆服務，暫時無法送出。填寫內容已保留。';
