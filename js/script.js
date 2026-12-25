@@ -183,6 +183,7 @@ rsvpForm?.addEventListener('submit', async (event) => {
     'entry.1105773361': formData.get('paperInvitation') === 'yes' ? (formData.get('invitationAddress') || '') : '',
     'entry.65394930': formData.get('message') || ''
   });
+  if (!formData.get('paperInvitation')) response.delete('entry.1352188447');
 
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(RSVP_ENDPOINT)) {
     formStatus.textContent = '測試版尚未連接回覆服務，暫時無法送出。填寫內容已保留。';
